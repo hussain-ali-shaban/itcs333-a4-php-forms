@@ -13,6 +13,37 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/validate.php';
 
+$name='';
+$email='';
+$message='';
+$errors = [];
+
+  if(($_SERVER['REQUEST_METHOD']??'')==='POST'){
+    $name = $_POST['name']??'';
+    $email = $_POST['email'] ?? '';
+    $message = $_POST['message'] ?? '';
+
+      if(!validate_required($name)){
+        $errors['name']='name required';
+      }
+      elseif(!validate_length($name,2,60)){
+        $errors['name']='name shoild be between 2 and 60 char';
+      }
+      if(!validate_email($email)){
+        $errors['email'] = 'please enter valid email';
+      }
+      if(!validate_required($message)){
+        $errors['message']='message should be between 10  and 1000';
+      }
+      elseif (!validate_length($message, 10, 1000)) {
+        $errors['message'] = 'Message must be between 10 and 1000 characters.';
+    }
+      if(empty($errors)){
+        header('location: success.php' , true, 303);
+        exit;
+      }
+  }
+
 // TODO: implement the form handling here.
 ?>
 <!DOCTYPE html>
